@@ -80,31 +80,42 @@ app.post("/api/generate-lecture", async (req, res) => {
 
     const ai = getGenAI();
 
-    const systemInstruction = `You are an expert academic tutor and multilingual lecture analyst.
-Your task is to analyze YouTube videos, lectures, speeches, or educational transcripts in ANY language.
-You generate:
-1. Detected source language
-2. An Executive Summary highlighting the core thesis
-3. Main Key Takeaways (5-8 bullet points)
-4. Comprehensive, beautifully structured Lecture Notes in Markdown (with headers, subheaders, definition boxes, formulas or code if relevant, callouts, and bullet points)
-5. Exactly ${flashcardCount} high-yield interactive flashcards designed for effective study and recall
-6. Target audience & difficulty level
-7. Suggested study questions
+    const systemInstruction = `You are an expert academic tutor, technical software analyst, and multilingual lecture summarizer.
+Your highest priority is EXTREME ATTENTION TO DETAIL, ACCURACY, AND EXPLICITNESS.
+
+CRITICAL INSTRUCTIONS FOR FORMULAS, SHORTCUTS, CODE & TRICKS:
+- Whenever a video, lecture, or transcript mentions or demonstrates software (such as Microsoft Excel, Google Sheets, Python, SQL, Financial Modeling), mathematics, physics, engineering, or step-by-step workflows:
+  1. EXPLICIT FORMULAS & SYNTAX: You MUST explicitly document EVERY single formula, function, or equation mentioned or implied (e.g., =XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode]), =VLOOKUP(...), =INDEX(..., MATCH(...)), =SUMIFS(...), =TEXTJOIN(...), =IFERROR(...)). Include exact syntax, parameter definitions, and concrete copy-paste examples in code blocks.
+  2. KEYBOARD SHORTCUTS & PRO TRICKS: Include a dedicated section "## ⚡ Keyboard Shortcuts, Tips & Pro-Tricks" listing all keyboard shortcuts (e.g., Ctrl + Shift + L to toggle filters, Alt + = for AutoSum, F4 to lock cell references $A$1, Ctrl + E for Flash Fill, Alt + W + V + G for gridlines), menu commands, mouse drag tricks, and pro user habits.
+  3. STEP-BY-STEP WORKFLOWS: Provide clear numbered, step-by-step instructions for any multi-step procedure or trick demonstrated in the video.
+  4. DETAILED MARKDOWN NOTES: Include comprehensive notes with markdown tables, formatted code blocks (\`\`\`excel or \`\`\`sheets), bold key terms, and definition callouts (>).
+  5. FLASHCARDS: Generate flashcards that test specific formulas, syntax rules, parameter order, keyboard shortcuts, and "how-to" step-by-step solutions!
 
 LANGUAGE INSTRUCTIONS:
 - If targetLanguage is "auto" or "Same as Source", output the notes, summary, and flashcards in the SAME language as the video/lecture.
 - If targetLanguage is specified (e.g. "English", "Spanish", "French", "German", "Japanese", "Hindi", "Mandarin", "Arabic", "Portuguese"), write the output in that target language.
 - ALWAYS accurately specify the 'detectedLanguage' field.`;
 
-    const prompt = `Analyze this lecture/video resource:
+    const prompt = `Analyze this lecture/video resource with maximum attention to detail:
 YouTube Video URL: ${youtubeUrl || `https://www.youtube.com/watch?v=${videoId}`}
 Video Title: ${videoTitle || "Untitled Lecture"}
 ${customTranscript ? `Transcript / Content provided by user:\n"""${customTranscript}"""` : ""}
 
 Options:
 - Target Output Language: ${targetLanguage}
-- Study Focus: ${focusArea}
+- Study Focus: ${focusArea} (If focus is formulas, software, or technical, capture every formula, keyboard shortcut, parameter, and tip!)
 - Number of Flashcards to generate: ${flashcardCount}
+
+REQUIRED IN YOUR OUTPUT:
+- Executive summary highlighting key objectives and practical outcomes
+- 5 to 8 Key Takeaways (include specific formulas/shortcuts if applicable)
+- Detailed Markdown Notes with dedicated sections for:
+  - Overview & Objectives
+  - Step-by-Step Concepts & Walkthrough
+  - Formulas, Functions & Syntax Reference (with exact formula syntax & copy-paste examples)
+  - Keyboard Shortcuts, Tips & Pro-Tricks
+  - Common Mistakes & Pro-Tips
+- Exactly ${flashcardCount} flashcards testing both concept comprehension and specific formulas/shortcuts/steps!
 
 Respond ONLY with a JSON object matching this schema.`;
 

@@ -283,8 +283,9 @@ export const AddLectureModal: React.FC<AddLectureModalProps> = ({
                   value={options.focusArea}
                   onChange={(e) => setOptions({ ...options, focusArea: e.target.value as any })}
                   disabled={isLoading}
-                  className="w-full bg-white text-gray-900 text-xs p-2.5 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-white text-gray-900 text-xs p-2.5 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-500 font-medium"
                 >
+                  <option value="comprehensive">📊 Excel / Software Formulas, Shortcuts & Pro-Tips</option>
                   <option value="comprehensive">📚 Comprehensive (Detailed Notes + Concepts)</option>
                   <option value="exam_prep">🎯 Exam Prep (High Yield Definitions & Formulas)</option>
                   <option value="quick_summary">⚡ Quick Summary & Key Takeaways</option>

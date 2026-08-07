@@ -2,6 +2,161 @@ import { Lecture } from '../types';
 
 export const SAMPLE_LECTURES: Lecture[] = [
   {
+    id: 'sample-excel-formulas',
+    title: 'Top 10 Essential Excel Formulas, Keyboard Shortcuts & Pro-Tricks Masterclass',
+    youtubeUrl: 'https://www.youtube.com/watch?v=rwbho0CgEAE',
+    youtubeId: 'rwbho0CgEAE',
+    channelTitle: 'Excel & Data Productivity',
+    thumbnailUrl: 'https://img.youtube.com/vi/rwbho0CgEAE/hqdefault.jpg',
+    detectedLanguage: 'English',
+    outputLanguage: 'English',
+    category: 'Excel & Productivity',
+    createdAt: Date.now() - 86400000 * 0.5,
+    summary: 'A detailed breakdown of essential Microsoft Excel & Google Sheets formulas including XLOOKUP, INDEX/MATCH, SUMIFS, VLOOKUP, IFERROR, and TEXTJOIN. Features key keyboard shortcuts (Ctrl+Shift+L, Alt+=, F4) and step-by-step tips for lightning-fast spreadsheet modeling.',
+    targetAudience: 'Data Analysts, Financial Analysts, Accountants, Excel Beginners & Power Users',
+    difficultyLevel: 'Intermediate',
+    keyTakeaways: [
+      'XLOOKUP replaces VLOOKUP with bidirectional lookup support, default exact matching, and built-in missing value handling.',
+      'SUMIFS enables multi-criteria conditional summation across dynamic ranges.',
+      'INDEX & MATCH combined provide non-volatile, unbreakable 2D matrix lookups.',
+      'Keyboard Shortcut Ctrl + Shift + L instantly toggles AutoFilter on any dataset.',
+      'F4 Key cycles absolute and relative cell references ($A$1 -> A$1 -> $A1 -> A1).',
+      'Ctrl + E (Flash Fill) automatically extracts and parses text patterns without complex formulas.'
+    ],
+    lectureNotesMarkdown: `# Excel & Spreadsheets Masterclass: Formulas, Shortcuts & Pro-Tips
+
+## 1. Executive Overview
+This lesson provides a comprehensive reference guide to high-efficiency Microsoft Excel & Google Sheets functions, formula parameters, keyboard shortcuts, and workflow automation tricks.
+
+---
+
+## 📊 2. Essential Excel Formulas & Syntax Reference
+
+### 1. Modern Lookup: \`=XLOOKUP()\`
+Replaces \`VLOOKUP\`, \`HLOOKUP\`, and \`LOOKUP\`. Operates in any direction without column index counting.
+
+\`\`\`excel
+=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])
+\`\`\`
+
+- **Parameters Breakdown**:
+  - \`lookup_value\`: The cell value to search for (e.g. \`A2\`).
+  - \`lookup_array\`: Column where search takes place (e.g. \`Employees[ID]\`).
+  - \`return_array\`: Column from which result is retrieved (e.g. \`Employees[Salary]\`).
+  - \`if_not_found\`: Optional custom text if no match exists (e.g. \`"Not Found"\`).
+
+> **Pro Example**: \`=XLOOKUP(E2, A2:A100, C2:C100, "Employee Missing")\`
+
+---
+
+### 2. Multi-Criteria Conditional Sum: \`=SUMIFS()\`
+Sums values in a range that meet multiple custom conditions simultaneously.
+
+\`\`\`excel
+=SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2], ...)
+\`\`\`
+
+- **Example**: \`=SUMIFS(D2:D500, B2:B500, "North", C2:C500, "Electronics")\`
+  - *Sums sales in Column D where Region is "North" AND Product is "Electronics".*
+
+---
+
+### 3. Error Protection: \`=IFERROR()\`
+Catches calculation or lookup errors like \`#N/A\`, \`#VALUE!\`, or \`#DIV/0!\` and replaces them with clean custom output.
+
+\`\`\`excel
+=IFERROR(value, value_if_error)
+\`\`\`
+
+- **Example**: \`=IFERROR(A2 / B2, 0)\`
+
+---
+
+### 4. Unbreakable Flexible Lookup: \`=INDEX()\` + \`=MATCH()\`
+The classic power pairing for 2D matrix lookups that remains unaffected by inserted or deleted columns.
+
+\`\`\`excel
+=INDEX(return_range, MATCH(lookup_value, lookup_range, 0))
+\`\`\`
+
+---
+
+## ⚡ 3. Essential Keyboard Shortcuts Cheat Sheet
+
+| Action | Windows Shortcut | Mac Shortcut | Pro Usage / Description |
+| :--- | :--- | :--- | :--- |
+| **Toggle AutoFilter** | \`Ctrl + Shift + L\` | \`Cmd + Shift + F\` | Instantly turns table filters ON/OFF for active data range |
+| **AutoSum Column/Row** | \`Alt + =\` | \`Cmd + Shift + T\` | Automatically inserts \`=SUM()\`, detecting contiguous numbers |
+| **Lock Cell Reference** | \`F4\` | \`Cmd + T\` | Cycles through \`$A$1\`, \`A$1\`, \`$A1\`, and \`A1\` absolute modes |
+| **Flash Fill** | \`Ctrl + E\` | \`Cmd + E\` | Auto-extracts or formats pattern based on adjacent examples |
+| **Select All to End** | \`Ctrl + Shift + Arrow\` | \`Cmd + Shift + Arrow\` | Highlights entire contiguous data table to end of column/row |
+| **Insert Current Date** | \`Ctrl + ;\`. | \`Cmd + ;\`. | Hardcodes today's static date into active cell |
+
+---
+
+## 💡 4. Workflow Tricks & Best Practices
+
+1. **Cell Reference Lock ($ Rules)**:
+   - \`$A$1\`: Both column and row locked (remains A1 everywhere).
+   - \`$A1\`: Column locked, row relative (copies horizontally without moving column).
+   - \`A$1\`: Row locked, column relative (copies vertically without moving row).
+2. **Flash Fill Magic**: Type one example in the adjacent column (e.g., splitting "John Smith" to "John"), press \`Ctrl + E\`, and Excel automatically completes the rest of the column!
+3. **Double Click Fill Handle**: Double click the bottom-right green corner box of a cell to automatically copy the formula down to the last row of adjacent data.
+`,
+    flashcards: [
+      {
+        id: 'excel-fc-1',
+        question: 'What is the syntax order for XLOOKUP in Excel?',
+        answer: '=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode])',
+        hint: 'First what you look for, second where to search, third what to return.',
+        explanation: 'Unlike VLOOKUP, XLOOKUP separates the search column from the return column, eliminating column index numbers.',
+        difficulty: 'medium',
+        mastered: true
+      },
+      {
+        id: 'excel-fc-2',
+        question: 'Which keyboard shortcut toggles AutoFilter on/off in Excel?',
+        answer: 'Ctrl + Shift + L (Windows) / Cmd + Shift + F (Mac)',
+        hint: 'Three key combo starting with Ctrl.',
+        explanation: 'Instantly applies filter dropdown arrows across your top header row without navigating menus.',
+        difficulty: 'easy',
+        mastered: false
+      },
+      {
+        id: 'excel-fc-3',
+        question: 'What happens when you press the F4 key while editing a cell reference in a formula?',
+        answer: 'It cycles cell references between Absolute ($A$1), Mixed (A$1, $A1), and Relative (A1).',
+        hint: 'Think about dollar signs ($) locking columns or rows.',
+        explanation: 'F4 allows you to quickly lock cell coordinates so formulas copy correctly across rows or columns.',
+        difficulty: 'easy',
+        mastered: true
+      },
+      {
+        id: 'excel-fc-4',
+        question: 'How does SUMIFS differ from SUMIF in parameter order?',
+        answer: 'In SUMIFS, the sum_range is the FIRST parameter, whereas in SUMIF, the sum_range is the LAST parameter.',
+        hint: 'Notice where sum_range sits when multiple criteria are allowed.',
+        explanation: 'SUMIFS puts sum_range first so you can append as many (criteria_range, criteria) pairs as needed afterwards.',
+        difficulty: 'hard',
+        mastered: false
+      },
+      {
+        id: 'excel-fc-5',
+        question: 'What Excel feature is activated with the shortcut Ctrl + E?',
+        answer: 'Flash Fill',
+        hint: 'Extracts names or formats patterns automatically without formulas.',
+        explanation: 'Flash Fill senses patterns in adjacent columns and instantly extracts or re-formats text.',
+        difficulty: 'medium',
+        mastered: false
+      }
+    ],
+    suggestedQuestions: [
+      'How do I use XLOOKUP with multiple criteria simultaneously in Excel?',
+      'What is the difference between INDEX/MATCH and XLOOKUP in large financial models?',
+      'How can I use SUMIFS with dynamic date ranges like start_date and end_date?'
+    ]
+  },
+  {
     id: 'sample-mit-physics',
     title: "MIT 8.01 Physics - Newton's Laws of Motion & Gravitation",
     youtubeUrl: 'https://www.youtube.com/watch?v=kKKM8Y-u7ds',
