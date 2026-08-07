@@ -1,0 +1,6 @@
+{
+  "name": "LectureMind - Multilingual AI Lecture Summarizer & Flashcards",
+  "description": "Transform YouTube videos and lectures in any language into structured notes, executive summaries, main takeaways, and interactive flashcards for effective studying.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
