@@ -10,6 +10,24 @@ app.use(express.json({ limit: "10mb" }));
 
 // Lazy initializer for Gemini client to prevent crashes if key is missing on start
 let genAiClient: GoogleGenAI | null = null;
+
+function getTargetLanguage(targetLanguage?: string): string {
+  const selectedLanguage = targetLanguage?.trim();
+  return !selectedLanguage || selectedLanguage === "auto" ? "English" : selectedLanguage;
+}
+
+function getTargetLanguageInstruction(targetLanguage: string): string {
+  const romanUrduInstruction =
+    targetLanguage === "Roman Urdu"
+      ? "\n- Roman Urdu MUST use English/Latin letters only. Never use Urdu script."
+      : "";
+
+  return `TARGET OUTPUT LANGUAGE: ${targetLanguage}
+- Write every user-facing field strictly in ${targetLanguage}.
+- Never switch to the transcript's language or any other language.
+- Japanese is allowed only when ${targetLanguage} is Japanese.${romanUrduInstruction}`;
+}
+
 function getGenAI(): GoogleGenAI {
   if (!genAiClient) {
     const apiKey = process.env.GEMINI_API_KEY;
@@ -74,7 +92,7 @@ app.post("/api/generate-lecture", async (req, res) => {
   try {
     const { youtubeUrl, videoId, videoTitle, customTranscript, options } = req.body;
 
-    const targetLanguage = options?.targetLanguage || "auto";
+    const targetLanguage = getTargetLanguage(options?.targetLanguage);
     const focusArea = options?.focusArea || "comprehensive";
     const flashcardCount = options?.flashcardCount || 10;
 
@@ -92,9 +110,9 @@ CRITICAL INSTRUCTIONS FOR FORMULAS, SHORTCUTS, CODE & TRICKS:
   5. FLASHCARDS: Generate flashcards that test specific formulas, syntax rules, parameter order, keyboard shortcuts, and "how-to" step-by-step solutions!
 
 LANGUAGE INSTRUCTIONS:
-- If targetLanguage is "auto" or "Same as Source", output the notes, summary, and flashcards in the SAME language as the video/lecture.
-- If targetLanguage is specified (e.g. "English", "Spanish", "French", "German", "Japanese", "Hindi", "Mandarin", "Arabic", "Portuguese"), write the output in that target language.
-- ALWAYS accurately specify the 'detectedLanguage' field.`;
+${getTargetLanguageInstruction(targetLanguage)}
+- ALWAYS accurately specify the 'detectedLanguage' field separately from the selected output language.
+- Set 'outputLanguage' to exactly "${targetLanguage}".`;
 
     const prompt = `Analyze this lecture/video resource with maximum attention to detail:
 YouTube Video URL: ${youtubeUrl || `https://www.youtube.com/watch?v=${videoId}`}
@@ -129,7 +147,7 @@ Respond ONLY with a JSON object matching this schema.`;
           type: Type.OBJECT,
           properties: {
             detectedLanguage: { type: Type.STRING, description: "Language spoken in the original video/lecture" },
-            outputLanguage: { type: Type.STRING, description: "Language used for this generated output" },
+            outputLanguage: { type: Type.STRING, description: "The selected target language used for this generated output" },
             title: { type: Type.STRING, description: "Clean descriptive title for the lecture" },
             category: { type: Type.STRING, description: "Subject category e.g. STEM, History, Computer Science, Languages, Medicine" },
             summary: { type: Type.STRING, description: "Clear executive summary of the lecture" },
@@ -194,6 +212,7 @@ Respond ONLY with a JSON object matching this schema.`;
 
     res.json({
       ...data,
+      outputLanguage: targetLanguage,
       flashcards: formattedCards
     });
   } catch (error: any) {
@@ -210,17 +229,27 @@ Respond ONLY with a JSON object matching this schema.`;
  */
 app.post("/api/lecture-qa", async (req, res) => {
   try {
-    const { lectureTitle, lectureNotesMarkdown, summary, userQuestion, chatHistory } = req.body;
+    const {
+      lectureTitle,
+      lectureNotesMarkdown,
+      summary,
+      userQuestion,
+      chatHistory,
+      targetLanguage: requestedTargetLanguage,
+    } = req.body;
 
     if (!userQuestion) {
       return res.status(400).json({ error: "userQuestion is required" });
     }
 
+    const targetLanguage = getTargetLanguage(requestedTargetLanguage);
     const ai = getGenAI();
 
     const systemInstruction = `You are LectureMind AI Tutor. You help students understand and master the contents of this specific lecture titled "${lectureTitle || "Lecture"}".
 Use the lecture notes and summary provided below to answer student questions thoroughly, clearly, and concisely.
 If a question goes beyond the lecture, provide a helpful response while pointing out how it connects back to the lecture topic.
+
+${getTargetLanguageInstruction(targetLanguage)}
 
 LECTURE SUMMARY:
 ${summary || ""}
@@ -257,12 +286,20 @@ ${lectureNotesMarkdown || ""}`;
  */
 app.post("/api/more-flashcards", async (req, res) => {
   try {
-    const { lectureTitle, lectureNotesMarkdown, topic } = req.body;
+    const {
+      lectureTitle,
+      lectureNotesMarkdown,
+      topic,
+      targetLanguage: requestedTargetLanguage,
+    } = req.body;
 
+    const targetLanguage = getTargetLanguage(requestedTargetLanguage);
     const ai = getGenAI();
 
     const prompt = `Generate 5 additional high-quality study flashcards for the lecture "${lectureTitle}".
 ${topic ? `Focus specifically on the subtopic: ${topic}` : "Focus on harder, deeper concept checks and application questions."}
+
+${getTargetLanguageInstruction(targetLanguage)}
 
 Lecture Notes context:
 ${(lectureNotesMarkdown || "").slice(0, 3000)}`;

@@ -110,6 +110,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
         body: JSON.stringify({
           lectureTitle: lecture.title,
           lectureNotesMarkdown: lecture.lectureNotesMarkdown,
+          targetLanguage: lecture.outputLanguage,
         }),
       });
 
