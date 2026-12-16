@@ -16,7 +16,7 @@ export interface KeyTakeaway {
 }
 
 export interface ProcessingOptions {
-  targetLanguage: string; // 'auto' | 'en' | 'es' | 'fr' | 'de' | 'zh' | 'ja' | 'hi' | 'ar' | 'pt'
+  targetLanguage: string; // English, Spanish, French, German, Japanese, Hindi, Mandarin, Arabic, Portuguese, or Roman Urdu
   focusArea: 'comprehensive' | 'exam_prep' | 'quick_summary' | 'key_concepts';
   flashcardCount: number;
   includeTimestamps: boolean;

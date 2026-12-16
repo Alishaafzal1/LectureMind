@@ -46,6 +46,7 @@ export const StudyChat: React.FC<StudyChatProps> = ({ lecture }) => {
           lectureTitle: lecture.title,
           summary: lecture.summary,
           lectureNotesMarkdown: lecture.lectureNotesMarkdown,
+          targetLanguage: lecture.outputLanguage,
           userQuestion: textToSend,
           chatHistory: messages.slice(-6),
         }),

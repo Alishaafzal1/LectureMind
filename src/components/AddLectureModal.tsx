@@ -10,7 +10,6 @@ interface AddLectureModalProps {
 }
 
 const SUPPORTED_LANGUAGES = [
-  { code: 'auto', label: '🌐 Auto-Detect / Same as Video' },
   { code: 'English', label: '🇺🇸 English' },
   { code: 'Spanish', label: '🇪🇸 Spanish (Español)' },
   { code: 'French', label: '🇫🇷 French (Français)' },
@@ -20,6 +19,7 @@ const SUPPORTED_LANGUAGES = [
   { code: 'Mandarin', label: '🇨🇳 Mandarin (中文)' },
   { code: 'Arabic', label: '🇸🇦 Arabic (العربية)' },
   { code: 'Portuguese', label: '🇧🇷 Portuguese (Português)' },
+  { code: 'Roman Urdu', label: 'Roman Urdu (Latin letters only)' },
 ];
 
 export const AddLectureModal: React.FC<AddLectureModalProps> = ({
@@ -31,7 +31,7 @@ export const AddLectureModal: React.FC<AddLectureModalProps> = ({
   const [customTranscript, setCustomTranscript] = useState('');
   const [showTranscriptInput, setShowTranscriptInput] = useState(false);
   const [options, setOptions] = useState<ProcessingOptions>({
-    targetLanguage: 'auto',
+    targetLanguage: 'English',
     focusArea: 'comprehensive',
     flashcardCount: 10,
     includeTimestamps: true,
